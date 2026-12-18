@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>South Korea | My Favorite Place</title>
+  <meta name="description" content="A single-page tribute to South Korea, my favorite place: its history, scenery, and culture.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16202e;
+      --indigo: #1c2b4a;
+      --red: #c8372d;
+      --blue: #1f4e9c;
+      --jade: #2a7f6f;
+      --gold: #d4a64a;
+      --paper: #f3f4f1;
+      --white: #ffffff;
+      --muted: #55607a;
+      --serif: "Gowun Batang", "Batang", Georgia, serif;
+      --sans: "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      background: var(--indigo);
+      color: var(--white);
+      padding: 2.5rem 1.25rem 2rem;
+      text-align: center;
+      border-bottom: 6px solid var(--red);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: .9rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-mark {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 25%, var(--red) 0 25%, transparent 26%),
+        radial-gradient(circle at 50% 75%, var(--blue) 0 25%, transparent 26%),
+        var(--white);
+      border: 3px solid var(--white);
+      flex: none;
+    }
+    .logo-text { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; letter-spacing: .02em; }
+    .site-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      line-height: 1.1;
+      margin: 1.25rem 0 .5rem;
+      font-weight: 700;
+    }
+    .site-header p { margin: 0; font-size: 1.15rem; color: #cdd6ea; max-width: 38ch; margin-inline: auto; }
+
+    /* ---------- Navigation ---------- */
+    .main-nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--white);
+      border-bottom: 1px solid #dde1e8;
+    }
+    .main-nav ul {
+      list-style: none; margin: 0; padding: 0 1rem;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem;
+    }
+    .main-nav a {
+      display: block;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .main-nav a:hover, .main-nav a:focus-visible { color: var(--red); border-bottom-color: var(--red); }
+
+    /* ---------- Layout ---------- */
+    main section { padding: 4.5rem 1.25rem; }
+    .container { max-width: 1060px; margin: 0 auto; }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin: 0 0 1.5rem;
+      line-height: 1.2;
+      padding-left: 1rem;
+      border-left: 6px solid var(--red);
+    }
+    #gallery h2 { border-left-color: var(--jade); }
+    #contact h2 { border-left-color: var(--blue); }
+
+    /* ---------- Home ---------- */
+    #home .container { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: center; }
+    .hero-image {
+      margin: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 10px 10px 0 var(--gold);
+    }
+    .hero-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .hero-image figcaption { background: var(--indigo); color: #cdd6ea; padding: .6rem 1rem; font-size: .9rem; }
+    .welcome { font-family: var(--serif); font-size: 1.5rem; margin: 0 0 1rem; color: var(--red); }
+    .cta {
+      display: inline-block; margin-top: .75rem;
+      background: var(--red); color: var(--white);
+      padding: .8rem 1.6rem; border-radius: 4px;
+      text-decoration: none; font-weight: 700;
+      transition: background .2s;
+    }
+    .cta:hover { background: #a82a21; }
+
+    /* ---------- About ---------- */
+    #about { background: var(--white); }
+    #about .container { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+    #about article p { max-width: 68ch; }
+    #about article h3 { font-family: var(--serif); font-size: 1.35rem; margin: 2rem 0 .25rem; color: var(--indigo); }
+    #about article h3:first-of-type { margin-top: 0; }
+    .facts {
+      align-self: start;
+      background: var(--indigo);
+      color: var(--white);
+      padding: 1.5rem;
+      border-top: 6px solid var(--gold);
+    }
+    .facts h3 { font-family: var(--serif); margin: 0 0 1rem; font-size: 1.3rem; }
+    .facts dl { margin: 0; }
+    .facts dt { color: var(--gold); font-weight: 700; font-size: .9rem; margin-top: .9rem; }
+    .facts dd { margin: 0; }
+
+    /* ---------- Gallery ---------- */
+    .gallery-grid {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .gallery-grid figure {
+      margin: 0; background: var(--white);
+      overflow: hidden; border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(22, 32, 46, .12);
+      transition: box-shadow .3s, transform .3s;
+    }
+    .gallery-grid .frame { overflow: hidden; }
+    .gallery-grid img {
+      width: 100%; height: 220px; object-fit: cover;
+      transition: transform .5s ease, filter .5s ease;
+    }
+    .gallery-grid figure:hover, .gallery-grid figure:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(22, 32, 46, .22);
+    }
+    .gallery-grid figure:hover img { transform: scale(1.12); filter: saturate(1.25); }
+    .gallery-grid figcaption { padding: .9rem 1rem 1rem; border-top: 4px solid var(--red); }
+    .gallery-grid figcaption strong { display: block; font-family: var(--serif); font-size: 1.1rem; }
+    .gallery-grid figcaption span { color: var(--muted); font-size: .92rem; }
+
+    /* ---------- Contact ---------- */
+    #contact { background: var(--white); }
+    #contact .container { max-width: 680px; }
+    form fieldset { border: 0; margin: 0; padding: 0; }
+    .field { margin-bottom: 1.25rem; }
+    label { display: block; font-weight: 700; margin-bottom: .35rem; }
+    input, textarea {
+      width: 100%; font: inherit; color: inherit;
+      padding: .75rem .9rem;
+      border: 2px solid #c6ccd8; border-radius: 4px;
+      background: var(--paper);
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus { border-color: var(--blue); outline: none; background: var(--white); box-shadow: 0 0 0 3px rgba(31, 78, 156, .2); }
+    textarea { min-height: 150px; resize: vertical; }
+    .buttons { display: flex; gap: .75rem; flex-wrap: wrap; }
+    button {
+      font: inherit; font-weight: 700; cursor: pointer;
+      padding: .8rem 1.8rem; border-radius: 4px; border: 2px solid transparent;
+      transition: background .2s, color .2s;
+    }
+    button[type="submit"] { background: var(--blue); color: var(--white); }
+    button[type="submit"]:hover { background: #173b78; }
+    button[type="reset"] { background: transparent; color: var(--ink); border-color: var(--ink); }
+    button[type="reset"]:hover { background: var(--ink); color: var(--white); }
+    #form-status { display: block; margin-top: 1rem; font-weight: 700; color: var(--jade); min-height: 1.5rem; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--indigo); color: #cdd6ea; text-align: center; padding: 2rem 1.25rem; border-top: 6px solid var(--red); }
+    .site-footer p { margin: .2rem 0; }
+    .site-footer strong { color: var(--white); }
+
+    /* ---------- Larger screens ---------- */
+    @media (min-width: 860px) {
+      #home .container { grid-template-columns: 1fr 1.1fr; }
+      #about .container { grid-template-columns: 1fr 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <a class="logo" href="#home" aria-label="South Korea home">
+      <span class="logo-mark" role="img" aria-label="Taegeuk-inspired logo"></span>
+      <span class="logo-text">대한민국</span>
+    </a>
+    <h1>South Korea</h1>
+    <p>Palaces, mountains, and neon nights, all within a day's ride.</p>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" aria-labelledby="home-title">
+      <div class="container">
+        <article>
+          <p class="welcome">환영합니다! Welcome!</p>
+          <h2 id="home-title">My favorite place on Earth</h2>
+          <p>South Korea is a country where 600-year-old palaces stand a short subway ride from glass towers, and where a quiet temple stay and a loud night market can fill the same weekend. This page is my small tribute to the place I love most.</p>
+          <p>Scroll down to learn about its history, browse the gallery, or send me a message.</p>
+          <a class="cta" href="#about">Learn more</a>
+        </article>
+        <figure class="hero-image">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOWNjM2Q5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJkZmMwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjcykiLz48Y2lyY2xlIGN4PSI2MTAiIGN5PSIxNzAiIHI9IjcwIiBmaWxsPSIjZjRkOWEwIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0wLDQyMCBMMTIwLDMwMCBMMjEwLDM1MCBMMzMwLDIwMCBMNDUwLDMzMCBMNTYwLDI2MCBMNzAwLDM2MCBMODAwLDMwMCBWNjAwIEgwWiIgZmlsbD0iIzVkN2E4YSIvPjxwYXRoIGQ9Ik0wLDQ3MCBMMTUwLDM4MCBMMjgwLDQ0MCBMNDIwLDM1MCBMNTYwLDQ1MCBMNjgwLDQwMCBMODAwLDQ2MCBWNjAwIEgwWiIgZmlsbD0iIzNjNWE1ZSIvPjxwYXRoIGQ9Ik0yMjAsMzc0IEMyODAuMCwzOTAgMjk1LjAsMzYzLjAgMzQwLjAsMzQ4LjAgTDM3MC4wLDMzMCBINDMwLjAgTDQ2MC4wLDM0OC4wIEM1MDUuMCwzNjMuMCA1MjAuMCwzOTAgNTgwLDM3NCBDNDkwLjAsMzk0IDMxMC4wLDM5NCAyMjAsMzc0WiIgZmlsbD0iIzJiMzA0MCIvPjxyZWN0IHg9IjI1MCIgeT0iMzkwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjcwIiBmaWxsPSIjYjgzNjJjIi8+PHJlY3QgeD0iMjcxLjAiIHk9IjM5MCIgd2lkdGg9IjgiIGhlaWdodD0iNzAiIGZpbGw9IiM3ZDIwMTkiLz48cmVjdCB4PSIzMjEuMCIgeT0iMzkwIiB3aWR0aD0iOCIgaGVpZ2h0PSI3MCIgZmlsbD0iIzdkMjAxOSIvPjxyZWN0IHg9IjM3MS4wIiB5PSIzOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjcwIiBmaWxsPSIjN2QyMDE5Ii8+PHJlY3QgeD0iNDIxLjAiIHk9IjM5MCIgd2lkdGg9IjgiIGhlaWdodD0iNzAiIGZpbGw9IiM3ZDIwMTkiLz48cmVjdCB4PSI0NzEuMCIgeT0iMzkwIiB3aWR0aD0iOCIgaGVpZ2h0PSI3MCIgZmlsbD0iIzdkMjAxOSIvPjxyZWN0IHg9IjUyMS4wIiB5PSIzOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjcwIiBmaWxsPSIjN2QyMDE5Ii8+PHJlY3QgeD0iMjM4IiB5PSI0NjAiIHdpZHRoPSIzMjQiIGhlaWdodD0iMTQiIGZpbGw9IiM5YTlhOWEiLz48cGF0aCBkPSJNMjcwLDMyMCBDMzIwLjAsMzM2IDMzMC4wLDMxNS4zIDM2MC4wLDMwMy44IEwzODAuMCwyOTAgSDQyMC4wIEw0NDAuMCwzMDMuOCBDNDcwLjAsMzE1LjMgNDgwLjAsMzM2IDUzMCwzMjAgQzQ2MC4wLDM0MCAzNDAuMCwzNDAgMjcwLDMyMFoiIGZpbGw9IiMyYjMwNDAiLz48cmVjdCB4PSIwIiB5PSI1MDAiIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjY2ZkMWNjIi8+PHJlY3QgeD0iMCIgeT0iNTQwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjYjliYmI1Ii8+PC9zdmc+" alt="Illustration of a Korean palace hall with a curved tile roof in front of mountains" width="800" height="600">
+          <figcaption>A palace hall beneath Seoul's mountains (illustration)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <article>
+          <h2 id="about-title">About South Korea</h2>
+
+          <h3>Location</h3>
+          <p>South Korea sits on the southern half of the Korean Peninsula in East Asia, with the Yellow Sea to the west, the East Sea to the east, and the Korea Strait to the south. Its capital and largest city, Seoul, is home to roughly nine million people, and the wider metropolitan area holds about half of the country's population. Beyond the capital you'll find the volcanic island of Jeju, the port city of Busan, and the granite peaks of Seoraksan.</p>
+
+          <h3>History</h3>
+          <p>Korean history stretches back thousands of years, through the Three Kingdoms of Goguryeo, Baekje, and Silla, the Goryeo dynasty, and the Joseon dynasty, which ruled from 1392 until the early twentieth century. Joseon gave us Gyeongbokgung Palace and Hangul, the Korean alphabet created under King Sejong in the 1440s. After the Korean War ended in 1953, South Korea rebuilt at remarkable speed and became a democracy and a global leader in technology, music, and film.</p>
+
+          <h3>Why I like it</h3>
+          <p>I love how South Korea holds old and new together. Mornings can start with walking along a stone palace wall, and evenings can end with tteokbokki from a street cart under the lights of a busy market. The food is warm and generous, the public transport is easy to use, and the seasons paint the country in pink cherry blossoms in spring and deep red maple leaves in autumn. It is a place I could visit again and again and still find something new.</p>
+        </article>
+
+        <aside class="facts" aria-labelledby="facts-title">
+          <h3 id="facts-title">Quick facts</h3>
+          <dl>
+            <dt>Official name</dt>
+            <dd>Republic of Korea</dd>
+            <dt>Capital</dt>
+            <dd>Seoul</dd>
+            <dt>Language</dt>
+            <dd>Korean (Hangul)</dd>
+            <dt>Currency</dt>
+            <dd>South Korean won (₩)</dd>
+            <dt>Famous food</dt>
+            <dd>Kimchi, bibimbap, Korean BBQ</dd>
+            <dt>Best seasons to visit</dt>
+            <dd>Spring and autumn</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Gallery</h2>
+        <ul class="gallery-grid">
+          <li>
+            <figure>
+              <div class="frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOWNjM2Q5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjJkZmMwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjcykiLz48Y2lyY2xlIGN4PSI2MTAiIGN5PSIxNzAiIHI9IjcwIiBmaWxsPSIjZjRkOWEwIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0wLDQyMCBMMTIwLDMwMCBMMjEwLDM1MCBMMzMwLDIwMCBMNDUwLDMzMCBMNTYwLDI2MCBMNzAwLDM2MCBMODAwLDMwMCBWNjAwIEgwWiIgZmlsbD0iIzVkN2E4YSIvPjxwYXRoIGQ9Ik0wLDQ3MCBMMTUwLDM4MCBMMjgwLDQ0MCBMNDIwLDM1MCBMNTYwLDQ1MCBMNjgwLDQwMCBMODAwLDQ2MCBWNjAwIEgwWiIgZmlsbD0iIzNjNWE1ZSIvPjxwYXRoIGQ9Ik0yMjAsMzc0IEMyODAuMCwzOTAgMjk1LjAsMzYzLjAgMzQwLjAsMzQ4LjAgTDM3MC4wLDMzMCBINDMwLjAgTDQ2MC4wLDM0OC4wIEM1MDUuMCwzNjMuMCA1MjAuMCwzOTAgNTgwLDM3NCBDNDkwLjAsMzk0IDMxMC4wLDM5NCAyMjAsMzc0WiIgZmlsbD0iIzJiMzA0MCIvPjxyZWN0IHg9IjI1MCIgeT0iMzkwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjcwIiBmaWxsPSIjYjgzNjJjIi8+PHJlY3QgeD0iMjcxLjAiIHk9IjM5MCIgd2lkdGg9IjgiIGhlaWdodD0iNzAiIGZpbGw9IiM3ZDIwMTkiLz48cmVjdCB4PSIzMjEuMCIgeT0iMzkwIiB3aWR0aD0iOCIgaGVpZ2h0PSI3MCIgZmlsbD0iIzdkMjAxOSIvPjxyZWN0IHg9IjM3MS4wIiB5PSIzOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjcwIiBmaWxsPSIjN2QyMDE5Ii8+PHJlY3QgeD0iNDIxLjAiIHk9IjM5MCIgd2lkdGg9IjgiIGhlaWdodD0iNzAiIGZpbGw9IiM3ZDIwMTkiLz48cmVjdCB4PSI0NzEuMCIgeT0iMzkwIiB3aWR0aD0iOCIgaGVpZ2h0PSI3MCIgZmlsbD0iIzdkMjAxOSIvPjxyZWN0IHg9IjUyMS4wIiB5PSIzOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjcwIiBmaWxsPSIjN2QyMDE5Ii8+PHJlY3QgeD0iMjM4IiB5PSI0NjAiIHdpZHRoPSIzMjQiIGhlaWdodD0iMTQiIGZpbGw9IiM5YTlhOWEiLz48cGF0aCBkPSJNMjcwLDMyMCBDMzIwLjAsMzM2IDMzMC4wLDMxNS4zIDM2MC4wLDMwMy44IEwzODAuMCwyOTAgSDQyMC4wIEw0NDAuMCwzMDMuOCBDNDcwLjAsMzE1LjMgNDgwLjAsMzM2IDUzMCwzMjAgQzQ2MC4wLDM0MCAzNDAuMCwzNDAgMjcwLDMyMFoiIGZpbGw9IiMyYjMwNDAiLz48cmVjdCB4PSIwIiB5PSI1MDAiIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjY2ZkMWNjIi8+PHJlY3QgeD0iMCIgeT0iNTQwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjYjliYmI1Ii8+PC9zdmc+" alt="Illustration of Gyeongbokgung Palace in Seoul" width="800" height="600"></div>
+              <figcaption><strong>Gyeongbokgung Palace</strong><span>Seoul's grandest Joseon-era palace</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWIyYTUyIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YTVhOGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOTgzNWIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIxLjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iOTciIGN5PSI1MyIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjEwNiIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjI5MSIgY3k9IjE1OSIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjM4OCIgY3k9IjIxMiIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjQ4NSIgY3k9IjUiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI1ODIiIGN5PSI1OCIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjY3OSIgY3k9IjExMSIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9Ijc3NiIgY3k9IjE2NCIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjczIiBjeT0iMjE3IiByPSIxLjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iMTcwIiBjeT0iMTAiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSIyNjciIGN5PSI2MyIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjM2NCIgY3k9IjExNiIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjQ2MSIgY3k9IjE2OSIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjU1OCIgY3k9IjIyMiIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjY1NSIgY3k9IjE1IiByPSIxLjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iNzUyIiBjeT0iNjgiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjEyMSIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjE0NiIgY3k9IjE3NCIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjI0MyIgY3k9IjIyNyIgcj0iMS44IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjM0MCIgY3k9IjIwIiByPSIxLjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iNDM3IiBjeT0iNzMiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI1MzQiIGN5PSIxMjYiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI2MzEiIGN5PSIxNzkiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI3MjgiIGN5PSIyMzIiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI1IiByPSIxLjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iMTIyIiBjeT0iNzgiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSIyMTkiIGN5PSIxMzEiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSIzMTYiIGN5PSIxODQiIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI0MTMiIGN5PSIyMzciIHI9IjEuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48cGF0aCBkPSJNMCw0NzAgQzE1MCw0MDAgMzAwLDQyMCA0MjAsNDUwIEM1NjAsNDgwIDcwMCw0MzAgODAwLDQ2MCBWNjAwIEgwWiIgZmlsbD0iIzE0MjMzYSIvPjxyZWN0IHg9IjM5NCIgeT0iMTUwIiB3aWR0aD0iMTIiIGhlaWdodD0iMzIwIiBmaWxsPSIjZThlNGRjIi8+PHJlY3QgeD0iMzg2IiB5PSIyNjAiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U4ZTRkYyIvPjxlbGxpcHNlIGN4PSI0MDAiIGN5PSIyNTAiIHJ4PSI0MiIgcnk9IjIwIiBmaWxsPSIjZDlkNWNjIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjI1MCIgcng9IjQyIiByeT0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwYzc2YiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMzk5IiB5PSI5MCIgd2lkdGg9IjIiIGhlaWdodD0iNjIiIGZpbGw9IiNlOGU0ZGMiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI4OCIgcj0iMyIgZmlsbD0iI2ZmNWE0ZCIvPjxwYXRoIGQ9Ik0wLDUyMCBDMjAwLDQ4MCA2MDAsNDgwIDgwMCw1MjAgVjYwMCBIMFoiIGZpbGw9IiMwYzE2MjYiLz48cmVjdCB4PSI0MCIgeT0iNTQwIiB3aWR0aD0iMjIiIGhlaWdodD0iMzAiIGZpbGw9IiNmMGM3NmIiIG9wYWNpdHk9Ii42Ii8+PHJlY3QgeD0iOTUiIHk9IjU0NiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjZjBjNzZiIiBvcGFjaXR5PSIuNiIvPjxyZWN0IHg9IjE1MCIgeT0iNTUyIiB3aWR0aD0iMjIiIGhlaWdodD0iMTgiIGZpbGw9IiNmMGM3NmIiIG9wYWNpdHk9Ii42Ii8+PHJlY3QgeD0iMjA1IiB5PSI1NDAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2YwYzc2YiIgb3BhY2l0eT0iLjYiLz48cmVjdCB4PSIyNjAiIHk9IjU0NiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjZjBjNzZiIiBvcGFjaXR5PSIuNiIvPjxyZWN0IHg9IjMxNSIgeT0iNTUyIiB3aWR0aD0iMjIiIGhlaWdodD0iMTgiIGZpbGw9IiNmMGM3NmIiIG9wYWNpdHk9Ii42Ii8+PHJlY3QgeD0iMzcwIiB5PSI1NDAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2YwYzc2YiIgb3BhY2l0eT0iLjYiLz48cmVjdCB4PSI0MjUiIHk9IjU0NiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjZjBjNzZiIiBvcGFjaXR5PSIuNiIvPjxyZWN0IHg9IjQ4MCIgeT0iNTUyIiB3aWR0aD0iMjIiIGhlaWdodD0iMTgiIGZpbGw9IiNmMGM3NmIiIG9wYWNpdHk9Ii42Ii8+PHJlY3QgeD0iNTM1IiB5PSI1NDAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2YwYzc2YiIgb3BhY2l0eT0iLjYiLz48cmVjdCB4PSI1OTAiIHk9IjU0NiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjZjBjNzZiIiBvcGFjaXR5PSIuNiIvPjxyZWN0IHg9IjY0NSIgeT0iNTUyIiB3aWR0aD0iMjIiIGhlaWdodD0iMTgiIGZpbGw9IiNmMGM3NmIiIG9wYWNpdHk9Ii42Ii8+PHJlY3QgeD0iNzAwIiB5PSI1NDAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMCIgZmlsbD0iI2YwYzc2YiIgb3BhY2l0eT0iLjYiLz48cmVjdCB4PSI3NTUiIHk9IjU0NiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjZjBjNzZiIiBvcGFjaXR5PSIuNiIvPjwvc3ZnPg==" alt="Illustration of N Seoul Tower glowing at dusk" width="800" height="600"></div>
+              <figcaption><strong>N Seoul Tower</strong><span>City views from the top of Namsan</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjA5YjZhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlM2IwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2ZmE2YzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZjRhNmIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjMzMCIgcj0iNjIiIGZpbGw9IiNmZmQyN2EiLz48cmVjdCB5PSIzNjAiIHdpZHRoPSI4MDAiIGhlaWdodD0iMjQwIiBmaWxsPSJ1cmwoI3cpIi8+PHBhdGggZD0iTTEyMCwzODAgTDE5MCwzMDAgTDIzMCwzMzAgTDMwMCwyOTAgTDM2MCwzMzAgTDQyMCwzMDAgTDQ4MCwzNDAgTDUyMCwzMTAgTDYwMCwzODAgWiIgZmlsbD0iIzJmNWEzYyIvPjxwYXRoIGQ9Ik0xMjAsMzgwIEMzMDAsNDAwIDQ0MCw0MDAgNjAwLDM4MCBMNjQwLDQyMCBIODBaIiBmaWxsPSIjMjQ0YTMwIi8+PHBhdGggZD0iTTAsNDcwIEMyMDAsNDUwIDMwMCw1MDAgNTIwLDQ3MCBTNzIwLDQ1MCA4MDAsNDgwIFY2MDAgSDBaIiBmaWxsPSIjM2I2YjhjIiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0wLDUzMCBDMjAwLDUxMCAzNjAsNTYwIDU2MCw1MzAgUzc0MCw1MjAgODAwLDU0MCBWNjAwIEgwWiIgZmlsbD0iIzJkNTg3OCIgb3BhY2l0eT0iLjg1Ii8+PC9zdmc+" alt="Illustration of sunrise over a volcanic crater on Jeju Island" width="800" height="600"></div>
+              <figcaption><strong>Jeju Island</strong><span>Sunrise over a volcanic crater</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYmZkOWU2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjRlZmUyIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjcykiLz48cGF0aCBkPSJNMCwyNjAgTDE0MCwxNzAgTDI2MCwyNDAgTDM4MCwxNTAgTDUyMCwyNDAgTDY2MCwxNjAgTDgwMCwyNTAgVjYwMCBIMFoiIGZpbGw9IiM4ZmE4YTAiLz48cGF0aCBkPSJNMTAsMzk0IEM2Ni4wLDQxMCA3OS4wLDM3NC4wIDExOC4wLDM1NC4wIEwxNDQuMCwzMzAgSDE5Ni4wIEwyMjIuMCwzNTQuMCBDMjYxLjAsMzc0LjAgMjc0LjAsNDEwIDMzMCwzOTQgQzI0OC4wLDQxNCA5Mi4wLDQxNCAxMCwzOTRaIiBmaWxsPSIjMmIzMDQwIi8+PHJlY3QgeD0iNzAiIHk9IjQxMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiNlOGUwZDAiLz48cmVjdCB4PSIxMTAiIHk9IjQ1MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzZkNGIzMiIvPjxyZWN0IHg9IjE4MCIgeT0iNDUwIiB3aWR0aD0iNDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjNmQ0YjMyIi8+PHBhdGggZD0iTTMwMCwzNjAgQzM1OC4wLDM3NiAzNzIuMCwzMzcuMyA0MTQuMCwzMTUuOCBMNDQyLjAsMjkwIEg0OTguMCBMNTI2LjAsMzE1LjggQzU2OC4wLDMzNy4zIDU4Mi4wLDM3NiA2NDAsMzYwIEM1NTQuMCwzODAgMzg2LjAsMzgwIDMwMCwzNjBaIiBmaWxsPSIjMjMyODM4Ii8+PHJlY3QgeD0iMzYyIiB5PSIzNzYiIHdpZHRoPSIyMTYiIGhlaWdodD0iMjI0IiBmaWxsPSIjZWZlN2Q2Ii8+PHJlY3QgeD0iNDIwIiB5PSI0MzAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNzAiIGZpbGw9IiM2ZDRiMzIiLz48cmVjdCB4PSI0OTAiIHk9IjQzMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE3MCIgZmlsbD0iIzZkNGIzMiIvPjxwYXRoIGQ9Ik01NTAsNDM2IEM2MDQuMCw0NTIgNjE2LjAsNDE5LjYgNjUyLjAsNDAxLjYgTDY3Ni4wLDM4MCBINzI0LjAgTDc0OC4wLDQwMS42IEM3ODQuMCw0MTkuNiA3OTYuMCw0NTIgODUwLDQzNiBDNzcyLjAsNDU2IDYyOC4wLDQ1NiA1NTAsNDM2WiIgZmlsbD0iIzJiMzA0MCIvPjxyZWN0IHg9IjYxMCIgeT0iNDUyIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE0OCIgZmlsbD0iI2U4ZTBkMCIvPjwvc3ZnPg==" alt="Illustration of traditional hanok houses with tiled roofs" width="800" height="600"></div>
+              <figcaption><strong>Bukchon Hanok Village</strong><span>Traditional houses in the heart of Seoul</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjY2ZlNmYyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjllZWYyIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjcykiLz48cGF0aCBkPSJNLTIwLDQyMCBDMTQwLDM2MCAyNjAsMzIwIDQyMCwzMDAgUzY2MCwyNjAgODMwLDIwMCIgc3Ryb2tlPSIjNGEzMzI4IiBzdHJva2Utd2lkdGg9IjIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzAwLDMzMCBDMzQwLDI3MCAzODAsMjMwIDQ0MCwyMDAiIHN0cm9rZT0iIzRhMzMyOCIgc3Ryb2tlLXdpZHRoPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMjAwIiByPSI0NiIgZmlsbD0iI2Y4YzRkMiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iMTUwIiByPSI1NiIgZmlsbD0iI2ZiZDZkZiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMjEwIiByPSI2NiIgZmlsbD0iI2YyYTliZCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMzgwIiBjeT0iMTcwIiByPSI0NiIgZmlsbD0iI2Y4YzRkMiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNDYwIiBjeT0iMjMwIiByPSI1NiIgZmlsbD0iI2ZiZDZkZiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNTQwIiBjeT0iMTgwIiByPSI2NiIgZmlsbD0iI2YyYTliZCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjQwIiByPSI0NiIgZmlsbD0iI2Y4YzRkMiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNzAwIiBjeT0iMTkwIiByPSI1NiIgZmlsbD0iI2ZiZDZkZiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMjYwIiBjeT0iMjgwIiByPSI2NiIgZmlsbD0iI2YyYTliZCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iMzAwIiByPSI0NiIgZmlsbD0iI2Y4YzRkMiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNTgwIiBjeT0iMzEwIiByPSI1NiIgZmlsbD0iI2ZiZDZkZiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMTgwIiBjeT0iMzMwIiByPSI2NiIgZmlsbD0iI2YyYTliZCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNjgwIiBjeT0iMzIwIiByPSI0NiIgZmlsbD0iI2Y4YzRkMiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iMTIwIiByPSI1NiIgZmlsbD0iI2ZiZDZkZiIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMTMwIiByPSI2NiIgZmlsbD0iI2YyYTliZCIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAsNTIwIEMyMDAsNDkwIDQwMCw1NDAgODAwLDUwMCBWNjAwIEgwWiIgZmlsbD0iI2U3ZGJlMCIvPjxjaXJjbGUgY3g9IjAiIGN5PSI0NDAiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIxMzEiIGN5PSI0NzciIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI1MTQiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIzOTMiIGN5PSI1NTEiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI1MjQiIGN5PSI0NDgiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI2NTUiIGN5PSI0ODUiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI3ODYiIGN5PSI1MjIiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIxMTciIGN5PSI1NTkiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIyNDgiIGN5PSI0NTYiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIzNzkiIGN5PSI0OTMiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI1MTAiIGN5PSI1MzAiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI2NDEiIGN5PSI1NjciIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI3NzIiIGN5PSI0NjQiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIxMDMiIGN5PSI1MDEiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIyMzQiIGN5PSI1MzgiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSIzNjUiIGN5PSI1NzUiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI0OTYiIGN5PSI0NzIiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48Y2lyY2xlIGN4PSI2MjciIGN5PSI1MDkiIHI9IjUiIGZpbGw9IiNmOGM0ZDIiLz48L3N2Zz4=" alt="Illustration of cherry blossoms on a branch" width="800" height="600"></div>
+              <figcaption><strong>Cherry Blossom Season</strong><span>Pink spring days, usually in early April</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDllNGVlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjZlY2RjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjcykiLz48cGF0aCBkPSJNMCwzMzAgTDkwLDIyMCBMMTUwLDI2MCBMMjYwLDEzMCBMMzMwLDIxMCBMNDMwLDEwMCBMNTIwLDIyMCBMNjEwLDE2MCBMNzAwLDI1MCBMODAwLDIwMCBWNjAwIEgwWiIgZmlsbD0iIzhjOWFiMCIvPjxwYXRoIGQ9Ik0wLDQyMCBMMTEwLDMyMCBMMjAwLDM4MCBMMzIwLDI3MCBMNDMwLDM5MCBMNTQwLDMwMCBMNjYwLDQwMCBMODAwLDMzMCBWNjAwIEgwWiIgZmlsbD0iI2MyNjkyZiIvPjxwYXRoIGQ9Ik0wLDUwMCBMMTMwLDQyMCBMMjYwLDQ5MCBMNDAwLDQxMCBMNTYwLDUwMCBMNzAwLDQzMCBMODAwLDQ5MCBWNjAwIEgwWiIgZmlsbD0iI2E0NDIxZiIvPjxwYXRoIGQ9Ik0wLDU3MCBDMjAwLDUyMCAzNjAsNTgwIDU2MCw1NDAgUzc0MCw1NDAgODAwLDU2MCBWNjAwIEgwWiIgZmlsbD0iIzZlMmQxOSIvPjxwYXRoIGQ9Ik05MCw1MzAgbC04LDI0IGgxNloiIGZpbGw9IiMyZjRhMzIiLz48cGF0aCBkPSJNMTUwLDU0NSBsLTgsMjQgaDE2WiIgZmlsbD0iIzJmNGEzMiIvPjxwYXRoIGQ9Ik02NDAsNTI1IGwtOCwyNCBoMTZaIiBmaWxsPSIjMmY0YTMyIi8+PHBhdGggZD0iTTcxMCw1NDggbC04LDI0IGgxNloiIGZpbGw9IiMyZjRhMzIiLz48cGF0aCBkPSJNMzgwLDU1MiBsLTgsMjQgaDE2WiIgZmlsbD0iIzJmNGEzMiIvPjwvc3ZnPg==" alt="Illustration of autumn mountains at Seoraksan" width="800" height="600"></div>
+              <figcaption><strong>Seoraksan in Autumn</strong><span>Maple-red peaks in Gangwon Province</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Contact</h2>
+        <p>Have a travel tip or a question about South Korea? Send me a message.</p>
+        <form id="contact-form" action="#" method="post">
+          <fieldset>
+            <legend class="visually-hidden" hidden>Contact form</legend>
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <div class="buttons">
+              <button type="submit">Submit</button>
+              <button type="reset">Reset</button>
+            </div>
+            <output id="form-status" for="name email message" aria-live="polite"></output>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Student Name:</strong> [Your Full Name]</p>
+    <p><strong>Course and Section:</strong> CCS114 – [Your Section]</p>
+    <p>&copy; <time id="year" datetime="2026">2026</time> South Korea: My Favorite Place. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Show the current year in the footer
+    var now = new Date().getFullYear();
+    var yearEl = document.getElementById("year");
+    yearEl.textContent = now;
+    yearEl.setAttribute("datetime", now);
+
+    // Friendly confirmation instead of a real submit
+    var form = document.getElementById("contact-form");
+    var status = document.getElementById("form-status");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      status.textContent = "Thank you, " + form.name.value + "! Your message has been sent.";
+      form.reset();
+    });
+    form.addEventListener("reset", function () { status.textContent = ""; });
+  </script>
+</body>
+</html>
